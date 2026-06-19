@@ -10,7 +10,7 @@ class SpecialistAgent(Agent):
 
     def __init__(self):
         self.log("Specialist Agent is initializing - connecting to modal")
-        Pricer = modal.Cls.from_name("pricer-service", "Pricer")
+        Pricer = modal.Cls.from_name("pricer-service", "Pricer", workspace="ed-donner")
         self.pricer = Pricer()
 
     def price(self, description: str) -> float:
