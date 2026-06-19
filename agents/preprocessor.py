@@ -44,5 +44,5 @@ class Preprocessor:
         )
         self.total_input_tokens += response.usage.prompt_tokens
         self.total_output_tokens += response.usage.completion_tokens
-        self.total_cost += response._hidden_params["response_cost"]
+        self.total_cost += response._hidden_params.get("response_cost") or 0
         return response.choices[0].message.content

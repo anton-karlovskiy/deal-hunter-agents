@@ -41,9 +41,10 @@ class ScrapedDeal:
         self.title = entry["title"]
         self.summary = extract(entry["summary"])
         self.url = entry["links"][0]["href"]
-        stuff = requests.get(self.url).content
+        stuff = requests.get(self.url, timeout=10).content
         soup = BeautifulSoup(stuff, "html.parser")
-        content = soup.find("div", class_="content-section").get_text()
+        section = soup.find("div", class_="content-section")
+        content = section.get_text() if section else ""
         content = content.replace("\nmore", "").replace("\n", " ")
         if "Features" in content:
             self.details, self.features = content.split("Features", 1)

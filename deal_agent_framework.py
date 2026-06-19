@@ -31,6 +31,8 @@ COLORS = ["red", "blue", "brown", "orange", "yellow", "green", "purple", "cyan"]
 
 def init_logging():
     root = logging.getLogger()
+    if root.handlers:
+        return
     root.setLevel(logging.INFO)
     handler = logging.StreamHandler(sys.stdout)
     handler.setLevel(logging.INFO)

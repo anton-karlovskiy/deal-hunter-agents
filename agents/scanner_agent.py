@@ -58,7 +58,6 @@ class ScannerAgent(Agent):
                     {"role": "user", "content": user_prompt},
                 ],
                 response_format=DealSelection,
-                reasoning_effort="minimal",
             )
             result = result.choices[0].message.parsed
             result.deals = [deal for deal in result.deals if deal.price > 0]
