@@ -11,7 +11,7 @@ BG_BLUE = '\033[44m'
 
 RESET = '\033[0m'
 
-mapper = {
+ANSI_TO_HTML = {
     BG_BLACK+RED: "#dd0000",
     BG_BLACK+GREEN: "#00dd00",
     BG_BLACK+YELLOW: "#dddd00",
@@ -23,8 +23,8 @@ mapper = {
 }
 
 
-def reformat(message):
-    for key, value in mapper.items():
+def ansi_to_html(message):
+    for key, value in ANSI_TO_HTML.items():
         message = message.replace(key, f'<span style="color: {value}">')
     message = message.replace(RESET, '</span>')
     return message

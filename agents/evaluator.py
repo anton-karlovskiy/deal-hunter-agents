@@ -18,7 +18,7 @@ WORKERS = 5
 DEFAULT_SIZE = 200
 
 
-class Tester:
+class Evaluator:
     def __init__(self, predictor, data, title=None, size=DEFAULT_SIZE, workers=WORKERS):
         self.predictor = predictor
         self.data = data
@@ -187,4 +187,4 @@ class Tester:
 
 
 def evaluate(function, data, size=DEFAULT_SIZE, workers=WORKERS):
-    Tester(function, data, size=size, workers=workers).run()
+    Evaluator(function, data, size=size, workers=workers).run()

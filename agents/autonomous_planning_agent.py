@@ -48,7 +48,7 @@ class AutonomousPlanningAgent(Agent):
             )
         return "Notification sent ok"
 
-    scan_function = {
+    SCAN_TOOL = {
         "name": "scan_the_internet_for_bargains",
         "description": "Returns top bargains scraped from the internet along with the price each item is being offered for",
         "parameters": {
@@ -59,7 +59,7 @@ class AutonomousPlanningAgent(Agent):
         },
     }
 
-    estimate_function = {
+    ESTIMATE_TOOL = {
         "name": "estimate_true_value",
         "description": "Given the description of an item, estimate how much it is actually worth",
         "parameters": {
@@ -75,7 +75,7 @@ class AutonomousPlanningAgent(Agent):
         },
     }
 
-    notify_function = {
+    NOTIFY_TOOL = {
         "name": "notify_user_of_deal",
         "description": "Send the user a push notification about the single most compelling deal; only call this one time",
         "parameters": {
@@ -105,9 +105,9 @@ class AutonomousPlanningAgent(Agent):
 
     def get_tools(self):
         return [
-            {"type": "function", "function": self.scan_function},
-            {"type": "function", "function": self.estimate_function},
-            {"type": "function", "function": self.notify_function},
+            {"type": "function", "function": self.SCAN_TOOL},
+            {"type": "function", "function": self.ESTIMATE_TOOL},
+            {"type": "function", "function": self.NOTIFY_TOOL},
         ]
 
     def handle_tool_call(self, message):
@@ -125,22 +125,22 @@ class AutonomousPlanningAgent(Agent):
             results.append({"role": "tool", "content": result, "tool_call_id": tool_call.id})
         return results
 
-    system_message = "You find great deals on bargain products using your tools, and notify the user of the best bargain."
-    user_message = """
+    SYSTEM_MESSAGE = "You find great deals on bargain products using your tools, and notify the user of the best bargain."
+    USER_MESSAGE = """
     First, use your tool to scan the internet for bargain deals. Then for each deal, use your tool to estimate its true value.
     Then pick the single most compelling deal where the price is much lower than the estimated true value, and use your tool to notify the user.
     Then just reply OK to indicate success.
     """
-    messages = [
-        {"role": "system", "content": system_message},
-        {"role": "user", "content": user_message},
+    INITIAL_MESSAGES = [
+        {"role": "system", "content": SYSTEM_MESSAGE},
+        {"role": "user", "content": USER_MESSAGE},
     ]
 
     def plan(self, memory: List[str] = []) -> Optional[Opportunity]:
         self.log("Autonomous Planning Agent is kicking off a run")
         self.memory = memory
         self.opportunity = None
-        messages = self.messages[:]
+        messages = self.INITIAL_MESSAGES[:]
         done = False
         while not done:
             response = self.openai.chat.completions.create(

@@ -8,7 +8,6 @@ from agents.agent import Agent
 class FrontierAgent(Agent):
     name = "Frontier Agent"
     color = Agent.BLUE
-    MODEL = "gpt-4o-mini"
 
     def __init__(self, collection):
         self.log("Initializing Frontier Agent")

@@ -7,7 +7,7 @@ from tqdm import tqdm
 import requests
 import time
 
-feeds = [
+FEEDS = [
     "https://www.dealnews.com/c142/Electronics/?rss=1",
     "https://www.dealnews.com/c39/Computers/?rss=1",
     "https://www.dealnews.com/f1912/Smart-Home/?rss=1",
@@ -41,8 +41,8 @@ class ScrapedDeal:
         self.title = entry["title"]
         self.summary = extract(entry["summary"])
         self.url = entry["links"][0]["href"]
-        stuff = requests.get(self.url, timeout=10).content
-        soup = BeautifulSoup(stuff, "html.parser")
+        page_bytes = requests.get(self.url, timeout=10).content
+        soup = BeautifulSoup(page_bytes, "html.parser")
         section = soup.find("div", class_="content-section")
         content = section.get_text() if section else ""
         content = content.replace("\nmore", "").replace("\n", " ")
@@ -67,7 +67,7 @@ class ScrapedDeal:
     @classmethod
     def fetch(cls, show_progress: bool = False) -> List[Self]:
         deals = []
-        feed_iter = tqdm(feeds) if show_progress else feeds
+        feed_iter = tqdm(FEEDS) if show_progress else FEEDS
         for feed_url in feed_iter:
             feed = feedparser.parse(feed_url)
             for entry in feed.entries[:10]:

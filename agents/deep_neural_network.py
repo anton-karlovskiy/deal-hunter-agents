@@ -46,8 +46,8 @@ class DeepNeuralNetwork(nn.Module):
         return self.output_layer(x)
 
 
-Y_STD = 1.0328539609909058
-Y_MEAN = 4.434937953948975
+LOG_PRICE_STD = 1.0328539609909058
+LOG_PRICE_MEAN = 4.434937953948975
 
 
 class DeepNeuralNetworkInference:
@@ -81,6 +81,6 @@ class DeepNeuralNetworkInference:
             vector = self.vectorizer.transform([text])
             vector = torch.FloatTensor(vector.toarray()).to(self.device)
             pred = self.model(vector)[0]
-            result = torch.exp(pred * Y_STD + Y_MEAN) - 1
+            result = torch.exp(pred * LOG_PRICE_STD + LOG_PRICE_MEAN) - 1
             result = result.item()
         return max(0, result)
